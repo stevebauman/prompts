@@ -256,6 +256,17 @@ class FormBuilder
     }
 
     /**
+     * Browse a paginated table and select a row.
+     *
+     * @param  array<int, string>|Collection<int, string>  $headers
+     * @param  Closure(int $page, int $perPage): (\Illuminate\Contracts\Pagination\Paginator|array<int, mixed>|Collection<int, mixed>)  $rows
+     */
+    public function browse(string $label, array|Collection $headers, Closure $rows, int $perPage = 5, mixed $default = null, string $hint = '', bool|string $required = true, mixed $validate = null, ?Closure $transform = null, ?string $name = null): self
+    {
+        return $this->runPrompt(browse(...), get_defined_vars());
+    }
+
+    /**
      * Display a progress bar.
      *
      * @template TSteps of iterable<mixed>|int

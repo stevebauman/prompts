@@ -3,6 +3,7 @@
 namespace Laravel\Prompts\Concerns;
 
 use InvalidArgumentException;
+use Laravel\Prompts\BrowsePrompt;
 use Laravel\Prompts\Clear;
 use Laravel\Prompts\ConfirmPrompt;
 use Laravel\Prompts\Grid;
@@ -19,6 +20,7 @@ use Laravel\Prompts\SuggestPrompt;
 use Laravel\Prompts\Table;
 use Laravel\Prompts\TextareaPrompt;
 use Laravel\Prompts\TextPrompt;
+use Laravel\Prompts\Themes\Default\BrowsePromptRenderer;
 use Laravel\Prompts\Themes\Default\ClearRenderer;
 use Laravel\Prompts\Themes\Default\ConfirmPromptRenderer;
 use Laravel\Prompts\Themes\Default\GridRenderer;
@@ -63,6 +65,7 @@ trait Themes
             Spinner::class => SpinnerRenderer::class,
             Note::class => NoteRenderer::class,
             Table::class => TableRenderer::class,
+            BrowsePrompt::class => BrowsePromptRenderer::class,
             Progress::class => ProgressRenderer::class,
             Clear::class => ClearRenderer::class,
             Grid::class => GridRenderer::class,

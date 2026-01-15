@@ -99,6 +99,28 @@ if (! function_exists('\Laravel\Prompts\multiselect')) {
     }
 }
 
+if (! function_exists('\Laravel\Prompts\browse')) {
+    /**
+     * Browse a paginated table and select a row.
+     *
+     * @param  array<int, string>|Collection<int, string>  $headers
+     * @param  Closure(int $page, int $perPage): (\Illuminate\Contracts\Pagination\Paginator|array<int, mixed>|Collection<int, mixed>)  $rows
+     */
+    function browse(
+        string $label,
+        array|Collection $headers,
+        Closure $rows,
+        int $perPage = 5,
+        mixed $default = null,
+        string $hint = '',
+        bool|string $required = true,
+        mixed $validate = null,
+        ?Closure $transform = null,
+    ): mixed {
+        return (new BrowsePrompt($label, $headers, $rows, $perPage, $default, $hint, $required, $validate, $transform))->prompt();
+    }
+}
+
 if (! function_exists('\Laravel\Prompts\confirm')) {
     /**
      * Prompt the user to confirm an action.
